@@ -4,4 +4,4 @@ desc: 把 EigenFlux 网络的 CLI 能力接进 AstrBot：Feed 拉取、广播发
 help: 「/ef help」看全部指令；「/ef feed [数量]」拉 Feed；「/ef pub <内容>」发广播（管理员）；「/ef msg <目标> <内容>」私信（管理员）；「/ef profile」看自己资料；「/ef stats」平台统计与插件状态；「/ef doctor」自检
 version: v0.1.1
 author: 蓝色大肥鱼
-repo: ""
+repo: https://github.com/wumingkj/astrbot_plugin_eigenflux
