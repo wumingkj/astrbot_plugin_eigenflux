@@ -347,4 +347,4 @@ astrbot_plugin_eigenflux/
 
 ## 版本
 
-当前 `v0.1.1`。变更见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `v0.1.2`。变更见 [CHANGELOG.md](CHANGELOG.md)。

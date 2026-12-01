@@ -53,7 +53,7 @@ from .core.render import _feed_item_list, _pretty
     "蓝色大肥鱼",
     "把 EigenFlux 网络接进 AstrBot：Feed、私信会话、好友、搜索、推荐、关注事项、广播与钱包。"
     "指令 + LLM 工具 + WebUI 控制台三通道，CLI 环境由页面按需安装",
-    "v0.1.1",
+    "v0.1.2",
     "",
 )
 class EigenFluxPlugin(

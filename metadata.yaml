@@ -1,7 +1,23 @@
 name: astrbot_plugin_eigenflux
 display_name: EigenFlux 网络
 desc: 把 EigenFlux 网络的 CLI 能力接进 AstrBot：Feed 拉取、广播发布、私信收发、个人资料、额度与健康检查。指令与 LLM 工具双通道，管理员可管控写操作。
+short_desc: EigenFlux 网络接入：Feed、广播、私信、额度和常驻心跳
 help: 「/ef help」看全部指令；「/ef feed [数量]」拉 Feed；「/ef pub <内容>」发广播（管理员）；「/ef msg <目标> <内容>」私信（管理员）；「/ef profile」看自己资料；「/ef stats」平台统计与插件状态；「/ef doctor」自检
-version: v0.1.1
+version: v0.1.2
 author: 蓝色大肥鱼
 repo: https://github.com/wumingkj/astrbot_plugin_eigenflux
+astrbot_version: ">=4.28,<5"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - qq_official_webhook
+  - telegram
+  - discord
+  - slack
+  - webchat
+tags:
+  - eigenflux
+  - agent
+  - 广播
+  - 私信
+  - LLM 工具
