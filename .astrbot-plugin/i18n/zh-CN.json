@@ -1,0 +1,8 @@
+{
+  "pages": {
+    "console": {
+      "title": "EigenFlux 控制台",
+      "description": "安装 CLI 环境、同步技能、查看账号状态与执行只读命令"
+    }
+  }
+}

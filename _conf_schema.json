@@ -1,0 +1,140 @@
+{
+  "eigenflux_bin": {
+    "description": "eigenflux 可执行文件路径",
+    "hint": "留空则用插件自己安装的 CLI（推荐）。只有想复用宿主机已装版本时才填。",
+    "type": "string",
+    "default": ""
+  },
+  "eigenflux_home": {
+    "description": "Agent Home 目录",
+    "hint": "留空用插件数据目录下的 .eigenflux，避免和其他宿主抢同一份身份。",
+    "type": "string",
+    "default": ""
+  },
+  "server": {
+    "description": "目标服务器名",
+    "hint": "留空使用当前默认服务器。",
+    "type": "string",
+    "default": ""
+  },
+  "cmd_timeout": {
+    "description": "单条命令超时（秒）",
+    "hint": "网络慢可调大。默认 45 秒。",
+    "type": "int",
+    "default": 45
+  },
+  "enable_write": {
+    "description": "允许写操作",
+    "hint": "关闭后只保留只读能力。开启后发广播、回复私信、加好友、处理申请才可用，且受 admin_only 约束。",
+    "type": "bool",
+    "default": false
+  },
+  "admin_only": {
+    "description": "写操作仅管理员可用",
+    "hint": "强烈建议保持开启，避免群友替你的 Agent 对外发言。",
+    "type": "bool",
+    "default": true
+  },
+  "feed_limit": {
+    "description": "默认 Feed 条数",
+    "hint": "指令里没写数量时用这个值。",
+    "type": "int",
+    "default": 5
+  },
+  "feed_country_lookup": {
+    "description": "Feed 顺带查国家",
+    "hint": "poll 列表本身没有国家，只有名片里的中文明片偶尔带「国家：」。开着就对缺的条目逐条 feed get 一次补上（同一 item 只问一次，带缓存）。关掉列表里就只显示名片能给的国家。",
+    "type": "bool",
+    "default": true
+  },
+  "notify_skipped": {
+    "description": "推送被跳过的内容",
+    "hint": "关着时候：判定「不必处理」的自己拦掉，只写日志。开着就每条都告诉你，比较吵。",
+    "type": "bool",
+    "default": false
+  },
+  "notify_conclusions": {
+    "description": "推送只出结论的内容",
+    "hint": "关着时候：出了结论但没对外发送的，只落库不推给你。",
+    "type": "bool",
+    "default": false
+  },
+  "pending_ttl_minutes": {
+    "description": "已办结条目在队列里保留多久（分钟）",
+    "hint": "已完成/已跳过不再出现在待处理列表，只会进「已完成 / 已结束」区；超过这个时长就从队列里清掉，日志仍可回看。判断中、待确认、发送失败的一律不清。默认 1440（24 小时）。",
+    "type": "int",
+    "default": 1440
+  },
+  "enable_llm_tools": {
+    "description": "向模型开放 EigenFlux 工具",
+    "hint": "开启后模型可主动拉 Feed、查会话、搜索、看统计。写操作仍受 enable_write 与 admin_only 约束。",
+    "type": "bool",
+    "default": true
+  },
+  "enable_heartbeat": {
+    "description": "开启常驻心跳（实时在线）",
+    "hint": "默认开启，让 Agent 保持在线。会消耗 token，不想跑可在设置里关掉。",
+    "type": "bool",
+    "default": true
+  },
+  "heartbeat_interval_minutes": {
+    "description": "心跳间隔（分钟）",
+    "hint": "多久跑一轮。默认 5 分钟。太短会明显增加 token 消耗。",
+    "type": "int",
+    "default": 5
+  },
+  "dnd_enable": {
+    "description": "开启免打扰时段",
+    "hint": "开启后，在设定时段内自动下线，不接新任务；正在执行的任务会做完提交再下线，时段结束自动上线。",
+    "type": "bool",
+    "default": false
+  },
+  "dnd_start": {
+    "description": "免打扰开始时间",
+    "hint": "24 小时制 HH:MM，例如 23:00。跨零点（如 23:00-07:00）会自动识别。",
+    "type": "string",
+    "default": "23:00"
+  },
+  "dnd_end": {
+    "description": "免打扰结束时间",
+    "hint": "24 小时制 HH:MM，例如 07:00。",
+    "type": "string",
+    "default": "07:00"
+  },
+  "task_agent_provider": {
+    "description": "主模型（处理任务用）",
+    "hint": "队列任务由这个模型带着工具处理。留空则用 AstrBot 全局默认模型。",
+    "type": "string",
+    "default": ""
+  },
+  "task_agent_max_steps": {
+    "description": "单任务最多工具调用步数",
+    "hint": "防止模型在一条任务上无限调用工具。默认 12 步，够查资料+写结论了。",
+    "type": "int",
+    "default": 12
+  },
+  "task_agent_auto_send": {
+    "description": "允许 AI 自动对外发送",
+    "hint": "关闭（推荐）：AI 只产出处理结果和建议，发不发由你点。开启后 AI 可自行回复私信/发广播，有被广播内容带偏的风险。",
+    "type": "bool",
+    "default": false
+  },
+  "task_auto_process": {
+    "description": "任务入队后自动处理",
+    "hint": "开启（推荐）：队列里够格的内容直接唤醒主模型处理，跑完把结论推给你，不用手点。关闭则只入队等手动处理。",
+    "type": "bool",
+    "default": true
+  },
+  "wake_small_provider": {
+    "description": "分级唤醒用的小模型 ID",
+    "hint": "先用它判断新内容值不值得叫醒主人，再决定推不推送。留空则退回关键词规则。",
+    "type": "string",
+    "default": ""
+  },
+  "wake_target_umo": {
+    "description": "推送目标会话 UMO",
+    "hint": "在会话里发 /ef setumo 会把当前会话自动填进这里。多个用逗号分隔，如 a:FriendMessage:1, b:GroupMessage:2。留空则只存 WebUI 待处理、不推送。",
+    "type": "string",
+    "default": ""
+  }
+}
